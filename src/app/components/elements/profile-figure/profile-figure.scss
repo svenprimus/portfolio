@@ -37,7 +37,7 @@
             animation: color-blend 800ms ease-out forwards;
         }
 
-        .profile-caption > div figcaption {
+        .profile-caption > div span {
             &:nth-child(1) {
                 opacity: 0;
             }
@@ -63,7 +63,7 @@
         bottom: 12px;
         gap: 10px;
 
-        figcaption {
+        span {
             font-family: 'Kalam';
             font-size: 24px;
             font-weight: 700;
@@ -74,7 +74,7 @@
 
         div {
             position: relative;
-            figcaption:nth-child(2) {
+            span:nth-child(2) {
                 position: absolute;
                 left: 0;
                 top: 0;
@@ -89,7 +89,7 @@
         animation: auto-blend 10s linear infinite;
     }
 
-    .profile-caption > div figcaption {
+    .profile-caption > div span {
         &:nth-child(1) {
             animation: auto-before 10s linear infinite;
         }

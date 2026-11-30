@@ -6,58 +6,59 @@
                     class="hello-wrapper"
                     [class.auto-hover]="!mobile.canHover()"
                     [style.--animation-width]="isDE() ? '240px' : '200px'"
+                    aria-hidden="true"
                 >
                     <span class="hello-wrapper-before">{{ 'section-hero.hello' | translate }}</span>
                     <span class="hello-wrapper-after">{{ 'section-hero.hello-hover' | translate }}</span>
                     <img src="./assets/icons/misc/waving_hand.svg" alt="waving hand" />
                     <p class="pseudo">{{ 'section-hero.hello-hover' | translate }}</p>
                 </div>
-                <h1>
-                    <span class="upper w76">F</span>
-                    <span class="lower w56 left01">r</span>
-                    <span class="lower w78 left005">o</span>
-                    <span class="lower w81 left007">n</span>
-                    <span class="lower w51 left01">t</span>
-                    <span class="lower w75">e</span>
-                    <span class="lower w81 left007">n</span>
-                    <span class="lower w82">d</span>
+                <h1 aria-label="Frontend">
+                    <span aria-hidden="true" class="upper w76">F</span>
+                    <span aria-hidden="true" class="lower w56 left01">r</span>
+                    <span aria-hidden="true" class="lower w78 left005">o</span>
+                    <span aria-hidden="true" class="lower w81 left007">n</span>
+                    <span aria-hidden="true" class="lower w51 left01">t</span>
+                    <span aria-hidden="true" class="lower w75">e</span>
+                    <span aria-hidden="true" class="lower w81 left007">n</span>
+                    <span aria-hidden="true" class="lower w82">d</span>
                 </h1>
             </div>
             <app-profile-figure class="figure-desktop"></app-profile-figure>
         </section>
         <section class="headline-bot">
             <div>
-                <h1>
-                    <span class="upper" [class.w90]="!isDE()" [class.w80]="isDE()">{{
+                <h1 aria-label="Developer">
+                    <span aria-hidden="true" class="upper" [class.w90]="!isDE()" [class.w80]="isDE()">{{
                         'section-hero.developer.1' | translate
                     }}</span>
-                    <span class="upper" [class.w80]="!isDE()" [class.w99]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w80]="!isDE()" [class.w99]="isDE()">{{
                         'section-hero.developer.2' | translate
                     }}</span>
-                    <span class="upper" [class.w86]="!isDE()" [class.w80]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w86]="!isDE()" [class.w80]="isDE()">{{
                         'section-hero.developer.3' | translate
                     }}</span>
-                    <span class="upper" [class.w80]="!isDE()" [class.w123]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w80]="!isDE()" [class.w123]="isDE()">{{
                         'section-hero.developer.4' | translate
                     }}</span>
-                    <span class="upper" [class.w65]="!isDE()" [class.w32]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w65]="!isDE()" [class.w32]="isDE()">{{
                         'section-hero.developer.5' | translate
                     }}</span>
-                    <span class="upper" [class.w93]="!isDE()" [class.w87]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w93]="!isDE()" [class.w87]="isDE()">{{
                         'section-hero.developer.6' | translate
                     }}</span>
-                    <span class="upper" [class.w83]="!isDE()" [class.w90]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w83]="!isDE()" [class.w90]="isDE()">{{
                         'section-hero.developer.7' | translate
                     }}</span>
-                    <span class="upper" [class.w80]="!isDE()" [class.w65]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w80]="!isDE()" [class.w65]="isDE()">{{
                         'section-hero.developer.8' | translate
                     }}</span>
-                    <span class="upper" [class.w87]="!isDE()" [class.w80]="isDE()">{{
+                    <span aria-hidden="true" class="upper" [class.w87]="!isDE()" [class.w80]="isDE()">{{
                         'section-hero.developer.9' | translate
                     }}</span>
-                    <span class="upper w87" [class.d-none]="!isDE()">R</span>
+                    <span aria-hidden="true" class="upper w87" [class.d-none]="!isDE()">R</span>
                 </h1>
-                <app-button (click)="nav.navigate('', undefined, 'section-contact', 100)" [isDark]="false">{{
+                <app-button (click)="nav.navigate('', undefined, 'contact', 100)" [isDark]="false">{{
                     'section-hero.touch' | translate
                 }}</app-button>
             </div>

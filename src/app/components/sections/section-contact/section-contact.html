@@ -1,5 +1,5 @@
 <article class="section-contact">
-    <div id="section-contact" class="section-contact-content">
+    <div id="contact" class="section-contact-content">
         <img
             class="contact-sticker contact-img-mobile"
             src="./assets/design/03_stickers/00_round/sticker-brand-orange.webp"
@@ -12,6 +12,7 @@
             <img
                 class="contact-arrow contact-img-desktop"
                 src="./assets/design/00_hand-drawn-lines/05_contact/arrow-right.webp"
+                alt=""
                 aria-hidden="true"
             />
         </section>
@@ -70,7 +71,13 @@
                 <div class="privacy-policy-check-wrapper">
                     <input type="checkbox" id="contact-legal" formControlName="policy" />
                 </div>
-                <label for="contact-legal" [innerHTML]="'section-contact.terms' | translate"> </label>
+                <label for="contact-legal"
+                    >{{ 'section-contact.terms-1' | translate
+                    }}<a class="section-contact-a" [routerLink]="['privacy']">{{
+                        'section-contact.terms-2' | translate
+                    }}</a
+                    >{{ 'section-contact.terms-3' | translate }}</label
+                >
             </div>
             <img
                 class="contact-sticker contact-sticker-absolute contact-img-desktop"
@@ -98,8 +105,8 @@
 </article>
 @if (isPopup()) {
     <aside class="popup" [class.fading]="isPopupFading()">
-        <img src="./assets/img/popup-back.webp" aria-hidden="true" />
-        <img src="./assets/img/popup-front.webp" aria-hidden="true" />
-        <label>{{popupMsg()}}</label>
+        <img src="./assets/img/popup-back.webp" alt="" aria-hidden="true" />
+        <img src="./assets/img/popup-front.webp" alt="" aria-hidden="true" />
+        <label>{{ popupMsg() }}</label>
     </aside>
 }

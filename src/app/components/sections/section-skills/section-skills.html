@@ -1,13 +1,13 @@
-<article id="section-skills" class="section-skills">
+<article id="skills" class="section-skills">
     <div class="section-skills-intro">
         <header>
             <h4>{{ 'section-skills.subtitle' | translate }}</h4>
             <h2>{{ 'section-skills.title' | translate }}</h2>
-            <img src="./assets/design/00_hand-drawn-lines/02_skills/circle.webp" aria-hidden="true" />
+            <img src="./assets/design/00_hand-drawn-lines/02_skills/circle.webp" alt="" aria-hidden="true" />
         </header>
         <div>
             <p>{{ 'section-skills.text' | translate }}</p>
-            <img src="./assets/design/02_ripped-paper/bg-skills.webp" aria-hidden="true" />
+            <img src="./assets/design/02_ripped-paper/bg-skills.webp" alt="" aria-hidden="true" />
         </div>
     </div>
     <div class="skills-content">
@@ -26,11 +26,12 @@
             </div>
         </div>
 
-        <div id="peel-wrapper" class="peel-wrapper" (click)="togglePeel()">
+        <div id="peel-wrapper" class="peel-wrapper" (click)="togglePeel()" aria-label="pull to peel">
             <div class="peel-layer-1" [class.d-none]="visibleLayerNow() != 1">
                 <img
                     class="peel-layer-img"
                     src="./assets/design/03_stickers/01_skills-peel-off/3_final.webp"
+                    alt=""
                     aria-hidden="true"
                 />
                 <p>{{ 'section-skills.sticker-after' | translate }}</p>
@@ -49,6 +50,7 @@
                 <img
                     class="peel-layer-img"
                     src="./assets/design/03_stickers/01_skills-peel-off/2_transition.webp"
+                    alt=""
                     aria-hidden="true"
                 />
             </div>
