@@ -78,6 +78,13 @@ p {
     margin-block: 0.5rem;
 }
 
+.subtitle {
+    color: $color-base-light;
+    font-weight: 400;
+    opacity: 0.5;
+    margin-top: 1rem;
+}
+
 ul:not(.toc-list) li {
     list-style: none;
     position: relative;
