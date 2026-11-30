@@ -70,7 +70,13 @@
                 <div class="privacy-policy-check-wrapper">
                     <input type="checkbox" id="contact-legal" formControlName="policy" />
                 </div>
-                <label for="contact-legal" [innerHTML]="'section-contact.terms' | translate"> </label>
+                <label for="contact-legal"
+                    >{{ 'section-contact.terms-1' | translate
+                    }}<a class="section-contact-a" [routerLink]="['privacy']">{{
+                        'section-contact.terms-2' | translate
+                    }}</a
+                    >{{ 'section-contact.terms-3' | translate }}</label
+                >
             </div>
             <img
                 class="contact-sticker contact-sticker-absolute contact-img-desktop"
@@ -100,6 +106,6 @@
     <aside class="popup" [class.fading]="isPopupFading()">
         <img src="./assets/img/popup-back.webp" aria-hidden="true" />
         <img src="./assets/img/popup-front.webp" aria-hidden="true" />
-        <label>{{popupMsg()}}</label>
+        <label>{{ popupMsg() }}</label>
     </aside>
 }

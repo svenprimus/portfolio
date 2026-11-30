@@ -6,9 +6,10 @@ import { ValidatorService } from '../../../services/validator-service';
 import { ContactService } from '../../../services/contact-service';
 import { MobileService } from '../../../services/mobile-service';
 import { ScrollService } from '../../../services/scroll-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-    imports: [Button, ReactiveFormsModule, TranslatePipe],
+    imports: [Button, ReactiveFormsModule, TranslatePipe, RouterLink],
     selector: 'app-section-contact',
     styleUrl: './section-contact.scss',
     templateUrl: './section-contact.html',
@@ -19,6 +20,7 @@ export class SectionContact {
     contactService = inject(ContactService);
     mobile = inject(MobileService);
     scroll = inject(ScrollService);
+
 
     private el = inject(ElementRef);
     private observer = new IntersectionObserver((entries) => {
