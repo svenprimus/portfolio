@@ -26,7 +26,8 @@
         @include flex-center;
         position: relative;
 
-        &:has(a:hover) .hoverable {
+        &:has(a:hover) .hoverable,
+        &:has(a:focus) .hoverable {
             transform: scaleX(1) scaleY(1);
         }
     }

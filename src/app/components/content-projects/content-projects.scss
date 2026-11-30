@@ -21,7 +21,7 @@ app-project-details {
 }
 
 .top-project-nav-wrapper {
-    @include content-limit-1440p(16, 72);
+    @include content-limit-margin-1440p(16, 72);
     gap: 8px;
     align-self: flex-start;
     margin-top: calc($height-header + clamph-px(8, 48, 1000, 780));

@@ -25,7 +25,7 @@
     <section class="location-blog">
         <h4>{{ 'section-about.subtitle' | translate }}</h4>
         <h2>{{ 'section-about.title' | translate }}</h2>
-        <img src="./assets/design/00_hand-drawn-lines/01_about-me/line.webp" aria-hidden="true" />
+        <img src="./assets/design/00_hand-drawn-lines/01_about-me/line.webp" alt="" aria-hidden="true" />
         <p [innerHTML]="'section-about.text' | translate"></p>
         <app-button (click)="nav.navigate('', undefined, 'contact', 100)" class="btn-right" [isDark]="true">{{
             'section-about.btn' | translate

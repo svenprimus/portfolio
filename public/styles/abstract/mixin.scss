@@ -72,6 +72,13 @@
     }
 }
 
+@mixin content-limit-margin-1440p($min: 16, $max: 120) {
+    margin-inline: clamp-px($min, $max, 1440, 400);
+    @include content-limit {
+        margin-inline: max(calc((100% - 1440px + $max * 2px) / 2), $max * 1px);
+    }
+}
+
 @mixin media-s {
     @media screen and (max-width: $media-query-s) {
         @content;

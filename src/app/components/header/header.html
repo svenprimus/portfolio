@@ -7,12 +7,12 @@
     (mouseover)="fadeIn(); setLastScrollEvent()"
     (mouseout)="fadeAfterTimeout()"
 >
-    <nav class="header-nav">
+    <nav class="header-nav" aria-label="Navigation">
         <app-logo class="logo-mobile"></app-logo>
         <app-header-list class="header-list"></app-header-list>
-        <button class="mobile-btn" (click)="showMenu()">
-            <img src="./assets/icons/misc/menu.svg" alt="menu button" />
-            <img src="./assets/icons/misc/menu-push.svg" alt="menu button pushed" />
+        <button class="mobile-btn" (click)="showMenu()" aria-label="Show menu for mobile device">
+            <img src="./assets/icons/misc/menu.svg" alt="" aria-hidden="true" />
+            <img src="./assets/icons/misc/menu-push.svg" alt="" aria-hidden="true" />
         </button>
     </nav>
     <app-socials
@@ -27,9 +27,9 @@
 <header [class]="classListNavMobile">
     <div class="header-nav-mobile--logo-wrapper">
         <app-logo (done)="hideMenu()" [light]="true" class="logo-mobile"></app-logo>
-        <button class="mobile-btn" (click)="hideMenu()">
-            <img src="./assets/icons/misc/close.svg" alt="menu button" />
-            <img src="./assets/icons/misc/close-push.svg" alt="menu button pushed" />
+        <button class="mobile-btn" (click)="hideMenu()" aria-label="Hide menu for mobile device">
+            <img src="./assets/icons/misc/close.svg" alt="" aria-hidden="true" />
+            <img src="./assets/icons/misc/close-push.svg" alt="" aria-hidden="true" />
         </button>
     </div>
 
