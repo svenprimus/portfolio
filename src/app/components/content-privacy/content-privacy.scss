@@ -1,0 +1,111 @@
+@use '../../../../public/styles/abstract/variables.scss' as *;
+@use '../../../../public/styles/abstract/mixin.scss' as *;
+@use '../../../../public/styles/abstract/functions.scss' as *;
+
+:host {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    @include content-limit-1440p(16, 120);
+    @include flex-column-top;
+    align-items: flex-start;
+    font-size: $font-size-h2;
+
+    padding-block: calc($height-header + clamp-px(50, 120));
+    width: 100%;
+    height: fit-content;
+    background-image: url('../../../../public/assets/design/01_backgrounds/02_skills.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 100%;
+}
+
+article {
+    padding-bottom: calc($height-footer + clamp-px(60, 80));
+    background-color: $color-base-light;
+}
+
+section {
+    @include content-limit-1440p(16, 120);
+
+    margin-top: 2rem;
+
+    &:first-of-type {
+        margin-top: clamp-px(16, 80);
+    }
+}
+
+h2,
+h3,
+h4,
+p,
+li,
+a {
+    font-family: 'Bricolage Grotesque';
+    color: $color-base-dark;
+}
+
+h2 {
+    font-size: clamp-px(24, 36, 1400, 680);
+}
+
+h2,
+h3 {
+    font-weight: 700;
+    margin-block: 0.5rem;
+}
+
+h4 {
+    margin-top: 24px;
+    margin-bottom: 0.5rem;
+}
+
+a,
+h2,
+h3,
+h4 {
+    color: $color-high-2;
+}
+
+li,
+a,
+p {
+    font-size: 16px;
+    line-height: 120%;
+    margin-block: 0.5rem;
+}
+
+ul:not(.toc-list) li {
+    list-style: none;
+    position: relative;
+
+    padding-left: 40px;
+
+    &::before {
+        content: '•';
+        position: absolute;
+        width: 24px;
+        height: 100%;
+        left: 16px;
+        top: 0;
+        z-index: 2;
+    }
+
+    li {
+        &::before {
+            content: '◦';
+        }
+    }
+}
+
+ul.toc-list li {
+    list-style: none;
+    position: relative;
+
+    li {
+        padding-left: 40px;
+    }
+}
