@@ -160,8 +160,12 @@
 
 @media screen and (max-width: $media-query-m) {
     .project-preview {
-        .project-preview-img-wrapper > .btn-details {
-            display: none;
+        .project-preview-img-wrapper {
+            pointer-events: none;
+
+            > .btn-details {
+                display: none;
+            }
         }
 
         p {
