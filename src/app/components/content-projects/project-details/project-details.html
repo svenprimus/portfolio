@@ -5,7 +5,7 @@
             <h2>{{ 'projects.' + project()?.key + '.title' | translate }}</h2>
             <img
                 class="underline"
-                [style.width]="project()?.title.length + 'ch'"
+                [style.width]="('projects.' + project()?.key + '.title' | translate).length + 'ch'"
                 src="{{ underlineSrc() }}"
                 alt=""
                 aria-hidden="true"
@@ -39,9 +39,13 @@
         <img class="brand" src="{{ featuredSrc() }}" alt="brand sticker" />
         <nav class="section-project-links">
             <app-button (click)="openLink(project()?.github)" [isDark]="false" [blend]="true">GitHub</app-button>
-            <app-button (click)="openLink(project()?.livetest)" [isDark]="false" [blend]="true">{{
-                'projects.test' | translate
-            }}</app-button>
+            <app-button
+                [disabled]="!project()?.livetest"
+                (click)="openLink(project()?.livetest)"
+                [isDark]="false"
+                [blend]="true"
+                >{{ 'projects.test' | translate }}</app-button
+            >
         </nav>
     </section>
 </article>

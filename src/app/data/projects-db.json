@@ -16,5 +16,14 @@
         "featured": false,
         "github": "https://github.com/svenprimus/el-pollo-loco",
         "livetest": "https://el-pollo-loco.svenprimus.com/"
+    },
+    {
+        "key": "forging",
+        "title": "Forging What's Next",
+        "techs": [],
+        "preview": "./assets/img/preview-forging.webp",
+        "featured": false,
+        "github": "https://github.com/svenprimus?tab=repositories",
+        "livetest": ""
     }
 ]

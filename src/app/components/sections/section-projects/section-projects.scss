@@ -86,6 +86,7 @@
         border-radius: 20px;
         align-self: center;
         overflow: hidden;
+        filter: drop-shadow(2px 4px 4px $color-base-dark-medium);
 
         .project-preview-highlight,
         .project-preview-img {
