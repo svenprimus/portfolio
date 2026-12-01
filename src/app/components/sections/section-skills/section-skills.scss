@@ -55,7 +55,9 @@
 
         > p {
             color: $color-base-dark;
-            padding: 64px clamp-px(24, 32, 1400, 400);
+            padding-top: clamp-px(64, 132, 300, 1400);
+            padding-bottom: clamp-px(64, 132, 300, 1400);
+            padding-inline: clamp-px(24, 32, 1400, 400);
             z-index: 2;
             line-height: 120%;
         }
@@ -247,11 +249,5 @@
 
     .skills-wrapper {
         justify-content: center;
-    }
-}
-
-@media screen and (max-width: 360px) {
-    .section-skills-intro > div > p {
-        padding-block: 70px;
     }
 }
