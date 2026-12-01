@@ -13,16 +13,9 @@
     <div class="skills-content">
         <div class="skills-column-wrapper">
             <div class="skills-wrapper">
-                <app-skill [skillStr]="'html'"></app-skill>
-                <app-skill [skillStr]="'css'"></app-skill>
-                <app-skill [skillStr]="'js'"></app-skill>
-                <app-skill [skillStr]="'ts'"></app-skill>
-                <app-skill [skillStr]="'angular'"></app-skill>
-                <app-skill [skillStr]="'supabase'"></app-skill>
-                <app-skill [skillStr]="'git'"></app-skill>
-                <app-skill [skillStr]="'rest'"></app-skill>
-                <app-skill [skillStr]="'scrum'"></app-skill>
-                <app-skill [skillStr]="'material'"></app-skill>
+                @for (skill of skills; track $index) {
+                    <app-skill [skillStr]="skill"></app-skill>
+                }
             </div>
         </div>
 
@@ -43,6 +36,10 @@
                     <figure>
                         <img src="./assets/icons/skills/vue-transparent.svg" alt="vue icon" />
                         <figcaption>Vue.js</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="./assets/icons/skills/flutter-transparent.svg" alt="flutter icon" />
+                        <figcaption>Flutter</figcaption>
                     </figure>
                 </div>
             </div>

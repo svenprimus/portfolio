@@ -15,6 +15,23 @@ export class SectionSkills {
     mobile = inject(MobileService);
     scroll = inject(ScrollService);
 
+    skills = [
+        'js',
+        'ts',
+        'cpp',
+        'html',
+        'css',
+        'scss',
+        'angular',
+        'supabase',
+        'rest',
+        'docker',
+        'git',
+        'jira',
+        'scrum',
+        'figma',
+    ];
+
     private el = inject(ElementRef);
     private observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

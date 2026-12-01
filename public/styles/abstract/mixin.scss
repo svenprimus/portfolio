@@ -91,6 +91,12 @@
     }
 }
 
+@mixin media-m {
+    @media screen and (max-width: $media-query-m) {
+        @content;
+    }
+}
+
 @mixin blend {
     mix-blend-mode: difference;
     background: white;

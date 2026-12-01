@@ -4,6 +4,7 @@
 
 .testimonial {
     position: relative;
+    width: 100%;
     > img {
         position: absolute;
         width: 100%;
@@ -27,7 +28,7 @@
 }
 
 .testimonial-content {
-    width: $width-testimon;
+    width: 100%;
     min-height: 320px;
     height: 100%;
     top: 0;
@@ -76,9 +77,14 @@
         }
     }
 
-    @include media-s {
+    @include media-m {
+        .testimonial-role,
         p {
-            font-size: clamp-px(15, 18, 400, 300);
+            font-size: clamp-px(14, 18, $media-raw-m, 300);
+        }
+
+        h4 {
+            font-size: clamp-px(16, 20, $media-raw-m, 300);
         }
 
         padding-block: clamp-px(10, 32, 320, 300);
