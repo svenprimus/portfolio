@@ -23,7 +23,7 @@
     img {
         width: $size-skills;
         height: $size-skills;
-        filter: grayscale(100%);
+        filter: grayscale(100%) invert(0.1);
         &:not(:hover) {
             animation: skillunhover 1000ms ease-in forwards;
         }
@@ -51,30 +51,30 @@
 @keyframes skillhover {
     0% {
         transform: scale(1);
-        filter: grayscale(100%);
+        filter: grayscale(100%) invert(0.1);
     }
     5% {
         transform: scale(0.85);
     }
     50% {
-        filter: grayscale(0);
+        filter: grayscale(0) invert(0);
     }
     100% {
         transform: scale(0.78);
-        filter: grayscale(0);
+        filter: grayscale(0) invert(0);
     }
 }
 
 @keyframes skillunhover {
     0% {
         transform: scale(0.78);
-        filter: grayscale(0);
+        filter: grayscale(0) invert(0);
     }
     50% {
-        filter: grayscale(0);
+        filter: grayscale(0) invert(0);
     }
     100% {
         transform: scale(1);
-        filter: grayscale(100%);
+        filter: grayscale(100%) invert(0.1);
     }
 }
