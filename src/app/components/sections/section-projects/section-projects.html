@@ -49,4 +49,22 @@
             >Project details</app-button
         >
     </section>
+    <section class="project-preview">
+        <button (click)="nav.navigate('projects', 'forging', undefined, 100)" class="project-preview-img-wrapper">
+            <img
+                class="project-preview-img"
+                src="./assets/img/preview-forging.webp"
+                alt="preview of projects being forged"
+            />
+            <app-button class="btn-details" [isDark]="false">Project details</app-button>
+        </button>
+        <h3>{{ 'projects.forging.title' | translate }}</h3>
+        <p>{{ 'projects.forging.description' | translate }}</p>
+        <app-button
+            (click)="nav.navigate('projects', 'forging', undefined, 100)"
+            [isDark]="true"
+            class="btn-details-mobile"
+            >Project details</app-button
+        >
+    </section>
 </article>
