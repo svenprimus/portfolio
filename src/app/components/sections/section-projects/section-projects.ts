@@ -10,8 +10,11 @@ import { ScrollService } from '../../../services/scroll-service';
     styleUrl: './section-projects.scss',
     templateUrl: './section-projects.html',
 })
+/** Renders the project showcase and triggers its viewport animation. */
 export class SectionProjects {
+    /** Navigation actions used by project links. */
     nav = inject(NavigateService);
+    /** Tracks scroll direction for the section's animation behavior. */
     scroll = inject(ScrollService);
 
     private el = inject(ElementRef);
@@ -26,11 +29,13 @@ export class SectionProjects {
         });
     });
 
+    /** Observes the section after view creation to start its animation. */
     ngAfterViewInit(): void {
         const element = this.el.nativeElement.querySelector('.section-projects');
         this.observer.observe(element);
     }
 
+    /** Stops observing the section when the component is destroyed. */
     ngOnDestroy(): void {
         this.observer.disconnect();
     }

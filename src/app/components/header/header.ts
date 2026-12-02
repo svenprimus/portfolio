@@ -12,19 +12,31 @@ import { DarkService } from '../../services/dark-service';
     styleUrl: './header.scss',
     templateUrl: './header.html',
 })
+/** Renders the responsive site header and its scroll-driven visibility. */
 export class Header {
+    /** Shared header visibility and positioning settings. */
     headerService = inject(HeaderService);
+    /** Shared theme settings used by the header background. */
     darkService = inject(DarkService);
+    /** Current opacity of the header. */
     opacity = signal<number>(1.0);
+    /** Current header background color. */
     bg = signal<string>('transparent');
+    /** CSS pointer-events value for the current header state. */
     pointerEvents: string = 'all';
+    /** Last recorded vertical scroll position. */
     lastY: number | null = null;
+    /** Timestamp of the latest handled scroll event. */
     lastScrollEvent: number = 0;
+    /** Whether the page is currently near its top. */
     isAtTop: boolean = true;
 
+    /** Base navigation element classes for the mobile menu. */
     classListNavMobile = 'header-nav-mobile';
+    /** Class added to show the mobile dropdown. */
     classMobileDropdown = 'dropdown';
 
+    /** Updates header opacity and background based on the scroll position. */
     fadeInOut() {
         const scroll = window.scrollY;
         this.lastY ??= scroll;
@@ -39,6 +51,7 @@ export class Header {
         this.setLastScrollEvent();
     }
 
+    /** Restores the header after interaction when the page is not at the top. */
     fadeIn() {
         if (!this.isAtTop) {
             this.bg.set('#0e1013d9');
@@ -47,6 +60,7 @@ export class Header {
         }
     }
 
+    /** Hides the header after scrolling has remained idle for five seconds. */
     fadeAfterTimeout() {
         setTimeout(() => {
             if (Date.now() - this.lastScrollEvent > 5000 && this.bg() !== 'transparent' && !this.isAtTop) {
@@ -58,14 +72,17 @@ export class Header {
         }, 5000);
     }
 
+    /** Records the current time as the most recent scroll activity. */
     setLastScrollEvent() {
         this.lastScrollEvent = Date.now();
     }
 
+    /** Adds the mobile dropdown class to reveal the navigation menu. */
     showMenu() {
         this.classListNavMobile += ` ${this.classMobileDropdown}`;
     }
 
+    /** Removes the mobile dropdown class to hide the navigation menu. */
     hideMenu() {
         this.classListNavMobile = this.classListNavMobile.replace(` ${this.classMobileDropdown}`, '');
     }

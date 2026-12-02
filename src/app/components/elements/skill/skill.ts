@@ -6,22 +6,29 @@ import { Component, computed, input } from '@angular/core';
     styleUrl: './skill.scss',
     templateUrl: './skill.html',
 })
+/** Displays a skill icon and its accessible label. */
 export class Skill {
+    /** Key identifying the skill to display. */
     readonly skillStr = input.required<string>();
+    /** Whether the skill should use its compact presentation. */
     readonly isSmall = input<boolean>(false);
 
+    /** Image path for the selected skill. */
     src = computed(() => {
         return this.srcMap.get(this.skillStr())?.src;
     });
 
+    /** Accessible text alternative for the selected skill icon. */
     alt = computed(() => {
         return this.srcMap.get(this.skillStr())?.alt;
     });
 
+    /** Human-readable label for the selected skill. */
     label = computed(() => {
         return this.srcMap.get(this.skillStr())?.label;
     });
 
+    /** Icon paths, alternative text, and labels supported by this component. */
     srcMap = new Map<string, { src: string; alt: string; label: string }>([
         ['html', { src: './assets/icons/skills/html.svg', alt: 'HTML icon', label: 'HTML' }],
         ['css', { src: './assets/icons/skills/css.svg', alt: 'CSS icon', label: 'CSS' }],
