@@ -14,11 +14,16 @@ import { RouterLink } from '@angular/router';
     styleUrl: './section-contact.scss',
     templateUrl: './section-contact.html',
 })
+/** Renders the validated contact form and its submission feedback. */
 export class SectionContact {
     private translate = inject(TranslateService);
+    /** Provides the contact form's custom validators. */
     validator = inject(ValidatorService);
+    /** Sends valid contact form submissions. */
     contactService = inject(ContactService);
+    /** Provides device capability information for interaction timing. */
     mobile = inject(MobileService);
+    /** Tracks scroll direction for the section's animation behavior. */
     scroll = inject(ScrollService);
 
 
@@ -34,31 +39,39 @@ export class SectionContact {
         });
     });
 
+    /** Observes the contact section after view creation to start its animation. */
     ngAfterViewInit(): void {
         const element = this.el.nativeElement.querySelector('.section-contact-content');
         this.observer.observe(element);
     }
 
+    /** Stops observing the section when the component is destroyed. */
     ngOnDestroy(): void {
         this.observer.disconnect();
     }
 
+    /** Whether the submission feedback popup is visible. */
     isPopup = signal<boolean>(false);
+    /** Whether the visible popup is currently fading out. */
     isPopupFading = signal<boolean>(false);
+    /** Message displayed by the submission feedback popup. */
     popupMsg = signal<string>('');
 
+    /** Validation feedback messages for each text field. */
     errorStr = {
         name: signal<string | undefined>(undefined),
         email: signal<string | undefined>(undefined),
         message: signal<string | undefined>(undefined),
     };
 
+    /** Last entered values retained when field validation reports an error. */
     valueStr = {
         name: signal<string | undefined>(undefined),
         email: signal<string | undefined>(undefined),
         message: signal<string | undefined>(undefined),
     };
 
+    /** Contact form controls and their synchronous validation rules. */
     contactForm = new FormGroup({
         name: new FormControl('', {
             nonNullable: true,
@@ -83,6 +96,10 @@ export class SectionContact {
         }),
     });
 
+    /**
+     * Displays a message popup and hides it after a short delay.
+     * @param msg Text to show in the popup.
+     */
     showPopup(msg: string) {
         this.popupMsg.set(msg);
         this.isPopup.set(true);
@@ -95,6 +112,7 @@ export class SectionContact {
         }, 5000);
     }
 
+    /** Validates and submits the contact form, displaying the result. */
     formSubmit() {
         setTimeout(
             () => {
@@ -118,6 +136,10 @@ export class SectionContact {
         );
     }
 
+    /**
+     * Restores a previously entered value when its field receives focus.
+     * @param path Form control name to restore.
+     */
     onInputFocus(path: string) {
         if (path in this.valueStr) {
             const value = this.valueStr[path as keyof typeof this.errorStr]();
@@ -127,6 +149,7 @@ export class SectionContact {
         }
     }
 
+    /** Resets contact form controls, retained values, and validation messages. */
     resetForm() {
         this.contactForm.reset();
         this.valueStr.name.set(undefined);
@@ -140,6 +163,7 @@ export class SectionContact {
         this.contactForm.get('message')?.patchValue('');
     }
 
+    /** Updates the name field's validation feedback when focus leaves it. */
     onNameBlur() {
         const pathRef = this.contactForm.get('name');
         switch (true) {
@@ -162,6 +186,7 @@ export class SectionContact {
         }
     }
 
+    /** Updates the email field's validation feedback when focus leaves it. */
     onMailBlur() {
         const pathRef = this.contactForm.get('email');
         switch (true) {
@@ -181,6 +206,7 @@ export class SectionContact {
         }
     }
 
+    /** Updates the message field's validation feedback when focus leaves it. */
     onMsgBlur() {
         const pathRef = this.contactForm.get('message');
         switch (true) {
@@ -200,6 +226,10 @@ export class SectionContact {
         }
     }
 
+    /**
+     * Moves focus to the next enabled text field when Enter is pressed.
+     * @param event Keyboard event from the current form field.
+     */
     focusNext(event: KeyboardEvent) {
         if (event.key === 'Enter') {
             event.preventDefault();

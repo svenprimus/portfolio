@@ -9,8 +9,12 @@ import { TranslationService } from '../../../services/translation-service';
     styleUrl: './header-list.scss',
     templateUrl: './header-list.html',
 })
+/** Provides the responsive navigation links and language controls. */
 export class HeaderList {
+    /** Shared state and actions for the site header. */
     headerService = inject(HeaderService);
+    /** Language selection and translation actions. */
     myTranslationService = inject(TranslationService);
+    /** Emits when the navigation interaction has completed. */
     done = output<boolean>();
 }
